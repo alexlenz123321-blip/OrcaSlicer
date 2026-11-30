@@ -371,7 +371,10 @@ endif ()
 include(OCCT/OCCT.cmake)
 include(OpenCV/OpenCV.cmake)
 
+include(python3/python3.cmake)
+
 set(_dep_list
+    dep_python3
     dep_Boost
     dep_TBB
     ${OPENSSL_PKG}

@@ -1,12 +1,12 @@
-name: Build Snapmaker Orca 2.4.2-alpha Spoolman Edition
-run-name: Build Snapmaker Orca 2.4.2-alpha with Spoolman server settings
+name: Build Snapmaker Orca Plus
+run-name: Build Snapmaker Orca Plus for Windows x64
 on:
   workflow_dispatch:
   push:
     branches:
-      - spoolman-v2.4.2-alpha
+      - snapmaker-orca-plus/plugins
 concurrency:
-  group: spoolman-v242-alpha-windows
+  group: snapmaker-orca-plus-plugins-windows
   cancel-in-progress: true
 jobs:
   windows:

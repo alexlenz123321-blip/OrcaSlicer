@@ -149,8 +149,8 @@ def discover_executable():
     for variable in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"):
         if os.environ.get(variable):
             root = Path(os.environ[variable])
-            candidates += [root / "Snapmaker_Orca" / "snapmaker-orca.exe",
-                           root / "Programs" / "Snapmaker_Orca" / "snapmaker-orca.exe"]
+            candidates += [root / "Snapmaker_Orca_Plus" / "snapmaker-orca.exe",
+                           root / "Programs" / "Snapmaker_Orca_Plus" / "snapmaker-orca.exe"]
     return next((p for p in candidates if p.is_file()), None)
 
 

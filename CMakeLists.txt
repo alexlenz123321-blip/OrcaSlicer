@@ -802,6 +802,9 @@ foreach(po_file ${BBL_L10N_PO_FILES})
     )
 endforeach()
 
+if(SLIC3R_GUI)
+    include(cmake/PluginPython.cmake)
+endif()
 find_package(NLopt 1.4 REQUIRED)
 
 
