@@ -5,8 +5,9 @@ on:
   push:
     branches:
       - snapmaker-orca-plus/plugins
+      - spoolman-v2.4.2-final
 concurrency:
-  group: snapmaker-orca-plus-plugins-windows
+  group: snapmaker-orca-plus-windows-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   windows:
