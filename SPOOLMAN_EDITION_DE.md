@@ -18,3 +18,7 @@ Die Anwendung verwendet das bisherige Konfigurationsverzeichnis Snapmaker_Orca.
 Der Windows-Workflow erstellt Installer und portable Anwendung als Build-Artefakte.
 Der Funktionstest auf dem Zielrechner umfasst Profil speichern, Sync und Farben
 sowie die Kontrolle des Flussverhältnisses und Pressure Advance nach dem Sync.
+
+## Version 2.4.2 Final
+
+Diese Edition basiert auf Snapmaker Orca v2.4.2 Final. Der Windows-x64-Build wird bei Pushes auf `spoolman-v2.4.2-final` ausgelöst. Die Plugin-Kompatibilität ist noch nicht durch einen erfolgreichen Build oder Funktionstest bestätigt.
