@@ -99,6 +99,15 @@ set(SLIC3R_GUI_SOURCES
     GUI/DownloaderFileGet.cpp
     GUI/DownloaderFileGet.hpp
     GUI/Downloader.hpp
+    GUI/LocalPluginsDialog.cpp
+    GUI/LocalPluginsDialog.hpp
+    plugin/PluginDescriptor.hpp
+    plugin/PluginFsUtils.cpp
+    plugin/PluginFsUtils.hpp
+    plugin/PluginPathContainment.cpp
+    plugin/PluginPathContainment.hpp
+    plugin/LocalPluginStore.cpp
+    plugin/LocalPluginStore.hpp
     GUI/DownloadProgressDialog.cpp
     GUI/DownloadProgressDialog.hpp
     GUI/DragCanvas.cpp

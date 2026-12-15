@@ -7,6 +7,7 @@ on:
       - snapmaker-orca-plus/plugins
       - spoolman-v2.4.2-final
       - snapmaker-orca-plus/full-2.5.4
+      - snapmaker-orca-plus/plugin-stage1
 concurrency:
   group: snapmaker-orca-plus-windows-${{ github.ref }}
   cancel-in-progress: true

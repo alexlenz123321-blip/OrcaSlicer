@@ -48,6 +48,7 @@
 // BBS
 #include "PartPlate.hpp"
 #include "Preferences.hpp"
+#include "LocalPluginsDialog.hpp"
 #include "Widgets/ProgressDialog.hpp"
 #include "BindDialog.hpp"
 #include "../Utils/MacDarkMode.hpp"
@@ -2673,6 +2674,11 @@ void MainFrame::init_menubar_as_editor()
             []() { return true; }, this);
 
         append_submenu(fileMenu, export_menu, wxID_ANY, _L("Export"), "");
+
+        append_menu_item(fileMenu, wxID_ANY, _L("Orca plugin packages") + dots,
+                         _L("Inspect and import local OrcaSlicer plugin packages in disabled state"),
+                         [this](wxCommandEvent&) { LocalPluginsDialog dialog(this); dialog.ShowModal(); },
+                         "", nullptr, [](){ return true; }, this);
 
         fileMenu->AppendSeparator();
 
