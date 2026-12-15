@@ -88,3 +88,35 @@ SCENARIO("PrintObject: object layer heights", "[PrintObject]") {
 #endif
     }
 }
+
+TEST_CASE("First layer bounds cover grouped copies", "[PrintObject][Regression]")
+{
+    DynamicPrintConfig config = default_print_config();
+    config.set_deserialize_strict({{"layer_height", 0.2},
+                                   {"initial_layer_print_height", 0.2},
+                                   {"brim_type", "no_brim"},
+                                   {"skirt_loops", 0}});
+    Print print;
+    Model model;
+    init_print({TestMesh::cube_20x20x20}, print, model, config);
+    auto *object = model.objects.front();
+    object->instances.front()->set_offset(Vec3d(80., 80., 0.));
+    print.apply(model, config);
+    print.process();
+    REQUIRE(print.objects().size() == 1);
+    float area = 0.f, height = 0.f;
+    std::string name;
+    const auto single = print.objects().front()->get_first_layer_bbox(area, height, name);
+    REQUIRE(single.defined);
+    object->add_instance(*object->instances.front())->set_offset(Vec3d(120., 120., 0.));
+    print.apply(model, config);
+    print.process();
+    REQUIRE(print.objects().size() == 1);
+    REQUIRE(print.objects().front()->instances().size() == 2);
+    const auto both = print.objects().front()->get_first_layer_bbox(area, height, name);
+    REQUIRE(both.defined);
+    CHECK(std::abs(both.min.x() - single.min.x()) <= scaled(0.01));
+    CHECK(std::abs(both.min.y() - single.min.y()) <= scaled(0.01));
+    CHECK(std::abs(both.max.x() - single.max.x() - scaled(40.)) <= scaled(0.01));
+    CHECK(std::abs(both.max.y() - single.max.y() - scaled(40.)) <= scaled(0.01));
+}

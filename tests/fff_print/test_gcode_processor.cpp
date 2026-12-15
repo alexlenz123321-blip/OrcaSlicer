@@ -117,3 +117,25 @@ SCENARIO("GCodeProcessor supports both ;TYPE: and ; FEATURE: dialects", "[GCodeP
             });
     }
 }
+
+TEST_CASE("Indented reserved tags and feature comments behave like unindented comments", "[GCodeProcessor][Regression]")
+{
+    ScopedBBLPrinter bbl_guard(false);
+    std::string tag;
+    REQUIRE(GCodeProcessor::contains_reserved_tag("  \t;TYPE:Inner wall\n", tag));
+    CHECK(tag == "TYPE:Inner wall");
+    std::vector<std::string> tags;
+    REQUIRE(GCodeProcessor::contains_reserved_tags("  ;TYPE:Inner wall\n\t;TYPE:Outer wall\n", 2, tags));
+    REQUIRE(tags.size() == 2);
+    with_processor("  \t;TYPE:Inner wall\nG1 X10 Y0 E1 F600\n"
+                   "\t;TYPE:Outer wall\nG1 X20 Y0 E1 F600\n", false,
+        [](const GCodeProcessorResult &result) {
+            std::vector<ExtrusionRole> roles;
+            for (const auto &m : result.moves)
+                if (m.type != EMoveType::Noop)
+                    roles.push_back(m.extrusion_role);
+            REQUIRE(roles.size() == 2);
+            CHECK(roles[0] == erPerimeter);
+            CHECK(roles[1] == erExternalPerimeter);
+        });
+}

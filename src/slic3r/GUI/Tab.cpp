@@ -4308,7 +4308,8 @@ void TabFilament::update_filament_overrides_page(const DynamicPrintConfig* print
     for (const std::string& opt_key : opt_keys)
     {
         const int option_index = is_filament_flow_variant_option(opt_key) ? flow_index : extruder_idx;
-        bool is_checked = opt_key=="filament_retraction_length" ? true : have_retract_length;
+        bool is_checked = have_retract_length || opt_key == "filament_retraction_length" ||
+                          opt_key == "filament_retract_length_toolchange" || opt_key == "filament_retract_restart_extra_toolchange";
         m_overrides_options[opt_key]->Enable(is_checked);
 
         const ConfigOptionVectorBase* option = dynamic_cast<const ConfigOptionVectorBase*>(m_config->option(opt_key));
