@@ -150,7 +150,7 @@ protected:
 
 	ScalableButton*		m_btn_compare_preset;
 	ScalableButton*		m_btn_save_preset;
-	ScalableButton*		m_btn_delete_preset;
+	ScalableButton*		m_btn_delete_preset {nullptr};
 	//ScalableButton*		m_btn_edit_ph_printer {nullptr};
 	//ScalableButton*		m_btn_hide_incompatible_presets;
 	//wxBoxSizer*			m_hsizer;
@@ -191,6 +191,7 @@ protected:
 	ScalableButton*			m_btn_search;
     StaticBox *				m_search_item;
     TextInput *				m_search_input;
+    bool m_searching {false};
 
 	// Cached bitmaps.
 	// A "flag" icon to be displayned next to the preset name in the Tab's combo box.

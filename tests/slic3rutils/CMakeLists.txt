@@ -9,6 +9,7 @@ add_executable(${_TEST_NAME}_tests
     ${_TEST_NAME}_tests_main.cpp
     SnapLogClient_test.cpp
     LocalPluginStore_test.cpp
+    test_labeled_static_box.cpp
     )
 
 find_package(JPEG REQUIRED)

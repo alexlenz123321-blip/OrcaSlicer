@@ -3,6 +3,9 @@
 #include "../GUI.hpp"
 #include "../GUI_Utils.hpp"
 #include "Label.hpp"
+#ifdef __WXMSW__
+#include <wx/region.h>
+#endif
 
 LabeledStaticBox::LabeledStaticBox()
     : state_handler(this)
@@ -123,6 +126,14 @@ void LabeledStaticBox::PickDC(wxDC& dc)
     wxSize size = GetSize();
     if (size.x <= 0 || size.y <= 0)
         return;
+
+    // Keep wxStaticBox's native exclusion of child and sibling controls.
+    // Its region is in screen coordinates; the paint DC is window-local.
+    wxRegion clip_region(MSWGetRegionWithoutChildren());
+    const wxPoint screen_pos = GetScreenPosition();
+    clip_region.Offset(-screen_pos.x, -screen_pos.y);
+    dc.SetDeviceClippingRegion(clip_region);
+
     wxMemoryDC memdc(&dc);
     if (!memdc.IsOk()) {
         DrawBorderAndLabel(dc);

@@ -529,10 +529,11 @@ void Tab::create_preset_tab()
         if (m_presets_choice) m_presets_choice->Show();
 
         m_btn_save_preset->Show();
-        m_btn_delete_preset->Show(); // ORCA: fixes delete preset button visible while search box focused
         m_undo_btn->Show();          // ORCA: fixes revert preset button visible while search box focused
         m_btn_search->Show();
         m_search_item->Hide();
+        m_searching = false;
+        update_btns_enabling();
 
         m_search_item->Refresh();
         m_search_item->Update();
@@ -563,6 +564,7 @@ void Tab::create_preset_tab()
          m_undo_btn->Hide();          // ORCA: fixes revert preset button visible while search box focused
          m_btn_search->Hide();
          m_search_item->Show();
+         m_searching = true;
 
          this->GetParent()->Refresh();
          this->GetParent()->Update();
@@ -1598,6 +1600,7 @@ void Tab::update_tab_ui(bool update_plater_presets)
 {
     if (m_presets_choice) {
         m_presets_choice->update();
+        update_btns_enabling();
         if (update_plater_presets)
             on_presets_changed();
     }
@@ -6128,9 +6131,14 @@ void Tab::update_btns_enabling()
 {
     // we can delete any preset from the physical printer
     // and any user preset
-    const Preset& preset = m_presets->get_edited_preset();
-    m_btn_delete_preset->Show((m_type == Preset::TYPE_PRINTER && m_preset_bundle->physical_printers.has_selection())
-                              || (!preset.is_default && !preset.is_system));
+    if (m_btn_delete_preset && m_presets && m_preset_bundle) {
+        const Preset& preset = m_presets->get_edited_preset();
+        // Preserve Snapmaker's physical-printer and user-preset deletion rules.
+        const bool can_delete = (m_type == Preset::TYPE_PRINTER && m_preset_bundle->physical_printers.has_selection())
+                                || (!preset.is_default && !preset.is_system);
+        if (m_btn_delete_preset->Show(can_delete && !m_searching))
+            m_top_panel->Layout();
+    }
 
     //if (m_btn_edit_ph_printer)
     //    m_btn_edit_ph_printer->SetToolTip( m_preset_bundle->physical_printers.has_selection() ?
@@ -6964,9 +6972,8 @@ void Tab::save_preset(std::string name /*= ""*/, bool detach, bool save_to_proje
         wxGetApp().plater()->sidebar().update_presets_from_to(m_type, curr_preset_name, new_preset->name);
     }
 
-    // If current profile is saved, "delete preset" button have to be enabled
-    m_btn_delete_preset->Show();
-    m_btn_delete_preset->GetParent()->Layout();
+    // Re-evaluate the edited preset even for tabs without a preset chooser.
+    update_btns_enabling();
 
     if (m_type == Preset::TYPE_PRINTER)
         static_cast<TabPrinter*>(this)->m_initial_extruders_count = static_cast<TabPrinter*>(this)->m_extruders_count;
